@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TicketDesk — заявки на обслуживание</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>TicketDesk</h1>
+      <p class="subtitle">Локальный стенд для функционального, регрессионного и модульного тестирования</p>
+    </div>
+    <span id="app-version" class="badge">версия</span>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>Сводка по заявкам</h2>
+      <div class="stats">
+        <div class="stat"><span>Всего</span><strong id="stat-total">0</strong></div>
+        <div class="stat"><span>Новые</span><strong id="stat-new">0</strong></div>
+        <div class="stat"><span>В работе</span><strong id="stat-in_progress">0</strong></div>
+        <div class="stat"><span>Выполнено</span><strong id="stat-done">0</strong></div>
+        <div class="stat"><span>Отменено</span><strong id="stat-cancelled">0</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2 id="form-title">Новая заявка</h2>
+        <button id="cancel-edit" type="button" class="secondary hidden">Отменить редактирование</button>
+      </div>
+      <form id="ticket-form" novalidate>
+        <input type="hidden" id="ticket-id">
+        <label for="title">Название заявки *</label>
+        <input id="title" name="title" type="text" maxlength="120" placeholder="Например: Не работает принтер в каб. 205" required>
+
+        <label for="description">Описание</label>
+        <textarea id="description" name="description" rows="3" maxlength="550" placeholder="Детали проблемы или уточнения"></textarea>
+
+        <label for="priority">Приоритет</label>
+        <select id="priority" name="priority">
+          <option value="low">Низкий</option>
+          <option value="medium" selected>Средний</option>
+          <option value="high">Высокий</option>
+        </select>
+
+        <label for="assignee">Исполнитель</label>
+        <input id="assignee" name="assignee" type="text" maxlength="80" placeholder="Не назначен">
+
+        <div class="actions">
+          <button id="submit-btn" type="submit">Создать заявку</button>
+        </div>
+      </form>
+      <div id="notice" class="notice hidden" role="alert"></div>
+    </section>
+
+    <section class="card wide">
+      <div class="section-head">
+        <h2>Список заявок</h2>
+        <button id="reload-btn" type="button" class="secondary">Обновить</button>
+      </div>
+
+      <div class="filters">
+        <input id="filter-query" type="search" placeholder="Поиск по названию и описанию…">
+        <select id="filter-status">
+          <option value="">Все статусы</option>
+          <option value="new">Новая</option>
+          <option value="in_progress">В работе</option>
+          <option value="done">Выполнена</option>
+          <option value="cancelled">Отменена</option>
+        </select>
+        <select id="filter-priority">
+          <option value="">Любой приоритет</option>
+          <option value="low">Низкий</option>
+          <option value="medium">Средний</option>
+          <option value="high">Высокий</option>
+        </select>
+        <input id="filter-assignee" type="search" placeholder="Исполнитель…">
+        <button id="reset-filters" type="button" class="secondary">Сбросить</button>
+      </div>
+
+      <div id="tickets-list" class="tickets"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
